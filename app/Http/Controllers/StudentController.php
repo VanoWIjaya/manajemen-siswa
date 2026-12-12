@@ -11,11 +11,27 @@ class StudentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $students = Student::latest()->get();
+        $request->validate([
+            'search' => ['nullable', 'string', 'max:100']
+        ]);
 
-        return view('students.index', compact('students'));
+        $search = trim((string) $request->query('string', ''));
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('nomor_induk', 'like', "%{$search}%")
+                    ->orWhere('nama_lengkap', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        $students = $query->get();
+
+        return view('students.index', compact('students', 'search'));
     }
 
     /**
