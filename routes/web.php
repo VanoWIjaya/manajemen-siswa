@@ -5,8 +5,7 @@ use App\Models\Student;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $students = Student::latest()->get();
-    return view('students.index', compact('students'));
-});
+    return view('welcome');
+})->name('dashboard');
 
 Route::resource('students', StudentController::class);

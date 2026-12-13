@@ -1,5 +1,29 @@
 @extends('layouts.app')
 @section('title', 'Daftar Siswa')
+
+@section('navbar')
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand h1" href="{{ route('students.index') }}">Manajemen Siswa</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                </ul>
+                <form class="d-flex" role="search">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="btn btn-outline-danger" href="{{ route('dashboard') }}">Log out</a>
+                        </li>
+                    </ul>
+                </form>
+            </div>
+        </div>
+    </nav>
+@endsection
+
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="container">
@@ -13,18 +37,19 @@
 
             <div class="d-flex justify-content-between container px-0 py-3">
                 <div class="container mx-0 p-0 align-content-center">
-                    <a href="{{ route('students.create') }}" class="btn btn-primary"><i class="bi bi-plus"></i>Tambah Siswa</a>
+                    <a href="{{ route('students.create') }}" class="btn btn-primary"><i class="bi bi-plus"></i>Tambah
+                        Siswa</a>
                 </div>
 
                 {{-- Form Pencarian --}}
                 <div class="container mx-0 p-0">
                     <form action="{{ route('students.index') }}" method="GET" class="row g-2">
-                        <div class="col-md-8">
+                        <div class="col-md-8 col-6">
                             <label for="search" class="visually-hidden">
                                 Cari siswa
                             </label>
                             <input type="search" name="search" id="search" class="form-control"
-                                placeholder="Cari nomor induk, nama, atau email..." value="{{ $search }}"
+                                placeholder="Cari nomor induk, nama, atau email..." value="{{ $search ?? '' }}"
                                 maxlength="100">
                         </div>
                         <div class="col-auto">

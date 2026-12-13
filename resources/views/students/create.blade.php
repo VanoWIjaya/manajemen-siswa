@@ -60,10 +60,10 @@
                                 <option value="">
                                     Pilih Jenis Kelamin
                                 </option>
-                                <option value="laki-laki" {{ old('jenis_kelamin') == 'laki-laki' ? 'selected' : '' }}>
+                                <option value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'selected' : '' }}>
                                     Laki-laki
                                 </option>
-                                <option value="perempuan" {{ old('jenis_kelamin') == 'perempuan' ? 'selected' : '' }}>
+                                <option value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'selected' : '' }}>
                                     Perempuan
                                 </option>
                             </select>

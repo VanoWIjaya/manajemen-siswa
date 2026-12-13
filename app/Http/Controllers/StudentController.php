@@ -17,11 +17,11 @@ class StudentController extends Controller
             'search' => ['nullable', 'string', 'max:100']
         ]);
 
-        $search = trim((string) $request->query('string', ''));
+        $search = trim((string) $request->query('search', ''));
 
         $query = Student::query();
 
-        if ($search !== '') {
+        if ($search != '') {
             $query->where(function ($query) use ($search) {
                 $query->where('nomor_induk', 'like', "%{$search}%")
                     ->orWhere('nama_lengkap', 'like', "%{$search}%")
@@ -50,7 +50,7 @@ class StudentController extends Controller
         $validated = $request->validate([
             'nomor_induk' => 'required|string|max:30|unique:students,nomor_induk',
             'nama_lengkap' => 'required|string|max:100',
-            'jenis_kelamin' => 'required|in:laki-laki,perempuan',
+            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
             'tempat_lahir' => 'required|string|max:100',
             'tanggal_lahir' => 'required|date',
             'alamat' => 'required|string',
@@ -114,7 +114,7 @@ class StudentController extends Controller
     {
         $student->delete();
 
-        return view('students.index')
+        return redirect()->route('students.index')
             ->with('success', 'Data siswa berhasil dihapus!');
     }
 }

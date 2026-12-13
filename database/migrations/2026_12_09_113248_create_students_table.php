@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('nomor_induk', 30)->unique();
             $table->string('nama_lengkap', 100);
             $table->enum('jenis_kelamin', [
-                'laki-laki',
-                'perempuan'
+                'Laki-laki',
+                'Perempuan'
             ]);
             $table->string('tempat_lahir', 100);
             $table->date('tanggal_lahir');
