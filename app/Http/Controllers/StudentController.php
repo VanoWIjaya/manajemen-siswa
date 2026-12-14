@@ -117,4 +117,13 @@ class StudentController extends Controller
         return redirect()->route('students.index')
             ->with('success', 'Data siswa berhasil dihapus!');
     }
+
+    public function dashboard()
+    {
+        $jumlahLaki = Student::where('jenis_kelamin', 'laki-laki')->count();
+        $jumlahPerempuan = Student::where('jenis_kelamin', 'perempuan')->count();
+        $jumlahSiswa = Student::count();
+
+        return view('dashboard', compact('jumlahLaki', 'jumlahPerempuan', 'jumlahSiswa'));
+    }
 }

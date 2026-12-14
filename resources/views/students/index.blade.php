@@ -3,19 +3,28 @@
 
 @section('navbar')
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-            <a class="navbar-brand h1" href="{{ route('students.index') }}">Manajemen Siswa</a>
+        <div class="container-fluid align-items-center">
+            <a class="navbar-brand fs-6 align-self-center m-0" href="{{ route('students.index') }}">Manajemen Siswa</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="collapse ms-3 navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a href="{{ route('dashboard') }}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('students.index') }}" class="nav-link">Data Siswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('students.create') }}" class="nav-link">Tambah Data</a>
+                    </li>
                 </ul>
                 <form class="d-flex" role="search">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="btn btn-outline-danger" href="{{ route('dashboard') }}">Log out</a>
+                            <a class="btn btn-outline-danger" href="{{ route('welcome') }}">Log out</a>
                         </li>
                     </ul>
                 </form>

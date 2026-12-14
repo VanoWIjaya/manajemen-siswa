@@ -11,7 +11,7 @@
                 <p class="text-muted mb-4">
                     Selamat datang di Aplikasi Manajemen Data Siswa.
                 </p>
-                <a href="{{ route('students.index') }}" class="btn btn-outline-primary px-5">
+                <a href="{{ route('dashboard') }}" class="btn btn-outline-primary px-5">
                     Masuk
                 </a>
             </div>
